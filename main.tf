@@ -13,5 +13,15 @@ resource "azurerm_eventgrid_partner_configuration" "eventgrid_partner_configurat
       partner_registration_id              = partner_authorization.value.partner_registration_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
